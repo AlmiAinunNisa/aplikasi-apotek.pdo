@@ -1,0 +1,479 @@
+/* =====================================
+   CHOCOLATE APOTHECARY THEME
+   Dark Chocolate & Milk Chocolate
+===================================== */
+:root {
+    /* Chocolate palette */
+    --primary: #513326;
+    --primary-dark: #2B1913;
+    --secondary: #805B45;
+
+    /* Background */
+    --bg: #D8BFA9;
+    --surface: #EAD8C6;
+    --surface-dark: #C6A58C;
+
+    /* Typography */
+    --text: #352219;
+    --muted: #795C4A;
+
+    /* Borders */
+    --border: #BFA18A;
+
+    --danger: #963F35;
+    --success: #496A45;
+
+    --shadow: 0 8px 25px rgba(43, 25, 19, 0.15);
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: 'Georgia', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* LINKS */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 24px;
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--primary-dark);
+    border-bottom: 3px solid #8B624B;
+    padding: 18px 0;
+    box-shadow: var(--shadow);
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 24px;
+}
+
+.navbar a {
+    color: #F7EBDD;
+    margin-left: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #D9B99B;
+}
+
+.navbar-content>a:first-child {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    letter-spacing: 1px;
+}
+
+/* HEADER */
+.header-section {
+    margin-bottom: 30px;
+}
+
+.header-section h1 {
+    font-size: 32px;
+    color: var(--primary-dark);
+    font-weight: bold;
+    letter-spacing: -0.5px;
+}
+
+.header-section p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* CARD GRID */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,
+            minmax(220px, 1fr));
+    gap: 22px;
+}
+
+/* CARD */
+.card {
+    background: var(--surface);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(67, 40, 27, 0.14);
+}
+
+.card h3 {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #FFF9F2;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: var(--danger);
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+th,
+td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: var(--primary);
+    color: #FFF9F2;
+    font-size: 14px;
+}
+
+td {
+    color: var(--text);
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: #F5EBDD;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: var(--primary-dark);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(118, 81, 63, 0.12);
+}
+
+/* ALERT */
+.alert {
+    padding: 14px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+}
+
+.alert-success {
+    background: #E5EDDF;
+    color: #365A35;
+}
+
+.alert-danger {
+    background: #F5E1DD;
+    color: #913D33;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .navbar-content {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navbar a {
+        margin: 0 7px;
+        font-size: 12px;
+    }
+
+    .header-section h1 {
+        font-size: 25px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 22px 16px;
+        overflow-x: auto;
+    }
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.navbar {
+    background: var(--primary-dark);
+}
+
+.header-section h1 {
+    color: var(--primary-dark);
+}
+
+/* FINAL CHOCOLATE OVERRIDE */
+
+html,
+body {
+    background-color: #C9A98F !important;
+    color: #352219 !important;
+}
+
+.navbar {
+    background-color: #2B1913 !important;
+}
+
+.card {
+    background-color: #E6CEB9 !important;
+    border: 1px solid #B89579 !important;
+    box-shadow: 0 8px 25px rgba(43, 25, 19, 0.15);
+}
+
+.header-section h1 {
+    color: #382219 !important;
+}
+
+.card h3 {
+    color: #795C4A !important;
+}
+
+.card p {
+    color: #4B2E24 !important;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-header h2,
+.card-header p {
+    margin: 0 0 8px;
+}
+
+/* DASHBOARD WELCOME */
+.welcome-section {
+    background: linear-gradient(120deg, #352622, #725548);
+    color: #fff8ef;
+    padding: 45px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 35px;
+    box-shadow: 0 8px 25px rgba(53, 38, 34, 0.12);
+}
+
+.welcome-content {
+    max-width: 650px;
+}
+
+.welcome-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #dfc5a9;
+}
+
+.welcome-section h1 {
+    font-size: 32px;
+    margin: 18px 0 12px;
+}
+
+.welcome-section p {
+    line-height: 1.8;
+    color: #eee0d2;
+}
+
+.welcome-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.welcome-btn,
+.welcome-btn-outline {
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.welcome-btn {
+    background: #f1dfc9;
+    color: #382822;
+}
+
+.welcome-btn-outline {
+    border: 1px solid #e8d5c0;
+    color: white;
+}
+
+.welcome-icon {
+    min-width: 170px;
+    text-align: center;
+    color: #f1dfc9;
+}
+
+.medical-symbol {
+    font-size: 100px;
+    margin-bottom: 10px;
+}
+
+.welcome-icon span,
+.welcome-icon small {
+    display: block;
+    letter-spacing: 2px;
+}
+
+.welcome-icon small {
+    margin-top: 8px;
+    color: #dfc5a9;
+}
+
+.dashboard-heading {
+    margin-bottom: 20px;
+}
+
+.dashboard-heading h2 {
+    color: #382822;
+    margin-bottom: 5px;
+}
+
+.dashboard-heading p {
+    color: #81736a;
+}
+
+.dashboard-card {
+    padding: 25px;
+    border-radius: 14px;
+}
+
+.card-icon {
+    font-size: 30px;
+    color: #806052;
+    margin-bottom: 12px;
+}
+
+.dashboard-card h2 {
+    color: #49352c;
+    margin: 12px 0;
+}
+
+.dashboard-card a {
+    color: #806052;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dashboard-footer {
+    background: #eee5da;
+    padding: 25px;
+    border-radius: 14px;
+    margin-top: 35px;
+    text-align: center;
+    color: #57443a;
+}
+
+.dashboard-footer p {
+    line-height: 1.7;
+}
+
+.dashboard-footer span {
+    font-size: 12px;
+    color: #8b796c;
+}
+
+@media (max-width: 650px) {
+    .welcome-section {
+        padding: 25px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+    .welcome-section h1 {
+        font-size: 25px;
+    }
+}
